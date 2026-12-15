@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Felices 2 Años Mi Riss ❤️ Snoopy & Pibble</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-gradient: linear-gradient(160deg, #FFF0F5 0%, #F3E8FF 50%, #E0F2FE 100%);
+    --card-bg: #FFFFFF;
+    --soft-pink: #FFE5EC;
+    --rose-primary: #FF4D6D;
+    --rose-dark: #C9184A;
+    --lavender: #C77DFF;
+    --sky-pastel: #A2D2FF;
+    --mint: #06D6A0;
+    --ink: #2B192E;
+    --border-comic: 3px solid #2B192E;
+    --shadow-comic: 4px 4px 0px #2B192E;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Fredoka', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--ink);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Corazones flotantes de fondo */
+  .bg-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floating-heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 18px;
+    opacity: 0.6;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.75; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Barra superior fija optimizada para Redmi 14T */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(90deg, #FFCCD5 0%, #E0AAFF 100%);
+    border-bottom: var(--border-comic);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .top-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .top-badge img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    object-fit: cover;
+    background: #fff;
+  }
+  .progress-wrap {
+    flex: 1;
+    max-width: 170px;
+    background: #fff;
+    height: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose-primary), var(--lavender));
+    width: 5%;
+    transition: width 0.35s ease;
+  }
+  .music-btn {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Contenedor principal optimizado para pantallas 20:9 (Redmi 14T) */
+  main {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 18px 16px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-card {
+    display: none;
+    background: var(--card-bg);
+    border: var(--border-comic);
+    border-radius: 24px;
+    box-shadow: var(--shadow-comic);
+    padding: 22px 18px;
+    animation: popIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+  .section-card.active {
+    display: block;
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #FFCCD5, #E0AAFF);
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  h1, h2 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  h1 { font-size: 1.8rem; text-align: center; }
+  h2 { font-size: 1.4rem; text-align: center; }
+  p.subtitle {
+    text-align: center;
+    font-size: 0.96rem;
+    color: #593C5E;
+    margin-bottom: 16px;
+  }
+
+  /* Botones románticos estilo cómic */
+  .btn-comic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--rose-primary);
+    color: #fff;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px 18px;
+    border: var(--border-comic);
+    border-radius: 16px;
+    box-shadow: var(--shadow-comic);
+    cursor: pointer;
+    transition: transform 0.1s;
+    text-decoration: none;
+  }
+  .btn-comic:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .btn-lavender { background: #E0AAFF; color: var(--ink); }
+  .btn-pink { background: #FF8FA3; color: var(--ink); }
+  .btn-sky { background: var(--sky-pastel); color: var(--ink); }
+  .btn-mint { background: var(--mint); color: var(--ink); }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-sm { padding: 8px 13px; font-size: 0.85rem; border-radius: 12px; box-shadow: 2px 2px 0 var(--ink); }
+
+  /* Navegación inferior fija */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%;
+    background: rgba(255, 240, 245, 0.96);
+    backdrop-filter: blur(6px);
+    border-top: var(--border-comic);
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+  }
+  .bottom-nav.hidden { display: none; }
+  .page-counter {
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: #fff;
+    padding: 4px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+  }
+
+  /* Portada y GIFs */
+  .hero-media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .gif-box {
+    width: 175px;
+    height: 175px;
+    border: var(--border-comic);
+    border-radius: 20px;
+    object-fit: cover;
+    background: #fff;
+    box-shadow: var(--shadow-comic);
+  }
+  .pibble-sticker {
+    width: 96px;
+    height: 96px;
+    border: var(--border-comic);
+    border-radius: 50%;
+    object-fit: cover;
+    background: #FFCCD5;
+    box-shadow: 3px 3px 0 var(--ink);
+    animation: bounceSlow 2.2s infinite ease-in-out;
+  }
+  @keyframes bounceSlow {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-7px) rotate(3deg); }
+  }
+
+  /* Contador en vivo */
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .counter-box {
+    background: var(--soft-pink);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 4px;
+    text-align: center;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .counter-num {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--rose-dark);
+    display: block;
+  }
+  .counter-label { font-size: 0.78rem; font-weight: 600; }
+
+  /* Línea de tiempo */
+  .timeline {
+    border-left: 4px solid var(--rose-primary);
+    margin-left: 12px;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tl-item {
+    position: relative;
+    background: var(--soft-pink);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+  .tl-item::before {
+    content: "💖";
+    position: absolute;
+    left: -30px;
+    top: 9px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tl-date {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--rose-dark);
+  }
+
+  /* Galería Polaroid */
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .polaroid {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 7px 7px 12px;
+    box-shadow: 3px 3px 0 var(--ink);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+  .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+  .polaroid:active { transform: scale(1.04) rotate(0deg); }
+  .polaroid img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: var(--soft-pink);
+  }
+  .polaroid span {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 0.98rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1.15;
+  }
+
+  /* Tarjetas giratorias (Flip cards) */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .flip-card {
+    height: 118px;
+    perspective: 800px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .flip-front { background: linear-gradient(135deg, #FFCCD5, #F3C4FB); font-weight: 700; }
+  .flip-back {
+    background: var(--sky-pastel);
+    transform: rotateY(180deg);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  /* Playlist con vinilos románticos */
+  .song-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(90deg, #FFF0F5, #F8EDEB);
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 11px;
+    margin-bottom: 12px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .song-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex: 1;
+    min-width: 0;
+  }
+  .vinyl {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FF4D6D 26%, #2B192E 29%, #4A1942 64%, #2B192E 68%);
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+  }
+  .vinyl.spinning {
+    animation: spinVinyl 2.8s linear infinite;
+  }
+  @keyframes spinVinyl { 100% { transform: rotate(360deg); } }
+
+  /* Capítulo 8: Mapa Callao - Sevilla con fotos reales */
+  .flight-box {
+    background: linear-gradient(180deg, #E0F2FE 0%, #FCE7F3 100%);
+    border: 2.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 18px 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.7);
+  }
+  .distance-badge {
+    display: inline-block;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--rose-dark);
+    margin-bottom: 14px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .route-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 2px 16px;
+    position: relative;
+  }
+  .route-line::after {
+    content: "";
+    position: absolute;
+    left: 24%; right: 24%; top: 52%;
+    border-top: 3px dashed var(--rose-primary);
+    z-index: 1;
+  }
+  .city-pin {
+    background: #fff;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 8px 8px 10px;
+    width: 118px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    z-index: 2;
+    box-shadow: 3px 3px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .city-photo {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2.5px solid var(--rose-primary);
+    object-fit: cover;
+    margin-bottom: 6px;
+    background: var(--soft-pink);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .flying-plane {
+    font-size: 1.7rem;
+    z-index: 3;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 0 var(--ink);
+    animation: flyAcross 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes flyAcross {
+    0% { transform: translateY(-6px) rotate(-8deg); }
+    100% { transform: translateY(6px) rotate(8deg); }
+  }
+
+  /* Carta larga */
+  .letter-paper {
+    background: #FFFDF9;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 16px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.18rem;
+    line-height: 1.55;
+    max-height: 380px;
+    overflow-y: auto;
+    box-shadow: inset 0 0 14px rgba(255, 77, 109, 0.08);
+  }
+
+  /* Apodos y Sobres */
+  .pill-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .nick-pill {
+    background: linear-gradient(135deg, #FFCCD5, #E0AAFF);
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+    padding: 9px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .nick-pill:active { transform: scale(0.95); }
+
+  .envelope-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .envelope-btn {
+    background: var(--soft-pink);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 13px;
+    text-align: left;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .envelope-msg {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1.5px dashed var(--ink);
+    font-weight: 400;
+    font-size: 0.94rem;
+  }
+
+  /* Checklist y Cupones */
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--soft-pink);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 11px;
+    margin-bottom: 9px;
+    font-weight: 600;
+  }
+  .coupon {
+    background: linear-gradient(90deg, #FFF0F3, #F3E8FF);
+    border: 2.5px dashed var(--rose-primary);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .coupon.used {
+    opacity: 0.55;
+    background: #eee;
+    border-color: #777;
+  }
+
+  /* Juegos: Laberinto, Memoria, Quiz, Pibble Catch, Puzzle */
+  .maze-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    background: var(--ink);
+    padding: 4px;
+    border-radius: 14px;
+    max-width: 310px;
+    margin: 0 auto 14px;
+  }
+  .maze-cell {
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    border-radius: 4px;
+  }
+  .maze-wall { background: #590D22; }
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 56px);
+    gap: 7px;
+    justify-content: center;
+  }
+  .dpad button {
+    height: 50px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background: #FFCCD5;
+    box-shadow: 2px 2px 0 var(--ink);
+    cursor: pointer;
+  }
+
+  .mem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .mem-card {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, var(--rose-primary), var(--lavender));
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .mem-card.open, .mem-card.matched {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--soft-pink);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .quiz-opt.correct { background: var(--mint); }
+  .quiz-opt.wrong { background: #FFCCD5; }
+
+  #pibbleCanvas {
+    width: 100%;
+    max-width: 330px;
+    height: 290px;
+    background: linear-gradient(180deg, #E0F2FE 0%, #FFE5EC 100%);
+    border: var(--border-comic);
+    border-radius: 18px;
+    display: block;
+    margin: 0 auto 12px;
+  }
+
+  .puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    width: 270px;
+    height: 270px;
+    margin: 0 auto 12px;
+    background: var(--ink);
+    padding: 4px;
+    border-radius: 14px;
+  }
+  .puzzle-tile {
+    background-image: url('puzzle.jpg');
+    background-size: 262px 262px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+  }
+  .puzzle-empty {
+    background: #4A1942 !important;
+    background-image: none !important;
+  }
+
+  /* Modal secreto */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 25, 46, 0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #fff;
+    border: var(--border-comic);
+    border-radius: 22px;
+    padding: 22px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--ink);
+    animation: popIn 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- Música de fondo y canciones de la playlist -->
+<audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+<audio id="song1" src="cancion1.mp3" preload="none"></audio>
+<audio id="song2" src="cancion2.mp3" preload="none"></audio>
+<audio id="song3" src="cancion3.mp3" preload="none"></audio>
+
+<div class="bg-hearts" id="bgHearts"></div>
+
+<!-- Barra superior -->
+<header class="top-bar" id="topBar" style="display:none;">
+  <div class="top-badge">
+    <img src="pibble.png" alt="Pibble" onerror="this.style.display='none'">
+    <span>Carlos & Riss</span>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <button class="music-btn" id="musicToggle" onclick="toggleMusic()" title="Música de fondo">🔊</button>
+</header>
+
+<main>
+
+  <!-- SECCIÓN 1: PORTADA DE DESBLOQUEO -->
+  <section class="section-card active" id="sec-1">
+    <div style="text-align:center;">
+      <span class="chapter-tag">💖 Edición Especial • 2 Años Juntos</span>
+      <h1>Para Mi Hermosa Riss ❤️</h1>
+      <p class="subtitle">Snoopy, Woodstock y Pibble prepararon una sorpresa de aniversario para ti.</p>
+      <div class="hero-media">
+        <img src="snoopy-portada.gif" alt="Snoopy" class="gif-box">
+        <img src="pibble.png" alt="Pibble" class="pibble-sticker">
+      </div>
+      <p style="font-size:0.92rem; margin-bottom:16px;">Sube el volumen de tu celular y toca el botón para abrir tu regalo:</p>
+      <button class="btn-comic" onclick="startExperience()" style="width:100%; font-size:1.15rem;">
+        🎁 Abrir mi regalo de 2 años
+      </button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: BIENVENIDA Y CONTADOR EN VIVO -->
+  <section class="section-card" id="sec-2">
+    <span class="chapter-tag">Capítulo 1 • Nuestro Tiempo</span>
+    <h2>¡Felices 2 Años, Mi Ri! 🎉</h2>
+    <p class="subtitle">Desde aquel <strong>16 de diciembre de 2024</strong> en que me dijiste que sí, cada segundo contigo vale oro:</p>
+    <div class="counter-grid">
+      <div class="counter-box"><span class="counter-num" id="cDays">730</span><span class="counter-label">Días</span></div>
+      <div class="counter-box"><span class="counter-num" id="cHours">00</span><span class="counter-label">Horas</span></div>
+      <div class="counter-box"><span class="counter-num" id="cMins">00</span><span class="counter-label">Minutos</span></div>
+      <div class="counter-box"><span class="counter-num" id="cSecs">00</span><span class="counter-label">Segundos</span></div>
+    </div>
+    <div style="background:var(--soft-pink); border:2px solid var(--ink); border-radius:14px; padding:12px; text-align:center; margin-top:10px;">
+      <p style="font-weight:600;">"Ni tú ni yo nos hemos podido soltar por un solo segundo."</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: LÍNEA DE TIEMPO -->
+  <section class="section-card" id="sec-3">
+    <span class="chapter-tag">Capítulo 2 • Nuestra Historia</span>
+    <h2>Momentos que Marcaron Nuestro Amor 🗓️</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Junio 2024</div>
+        <div><strong>Volvimos a encontrarnos:</strong> El destino nos juntó otra vez para empezar lo más bonito de nuestras vidas.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">1 de Noviembre 2024</div>
+        <div><strong>Tu cumpleaños juntos:</strong> Celebrando la vida de mi princesa hermosa.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">29 de Noviembre 2024</div>
+        <div><strong>Mi cumpleaños juntos:</strong> El mejor regalo fue pasarlo a tu lado.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">16 de Diciembre 2024 ❤️</div>
+        <div><strong>El día oficial:</strong> Te pedí que fueras mi novia y empezamos esta historia que hoy cumple 2 años.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: MINIJUEGO 1 - LABERINTO DE SNOOPY -->
+  <section class="section-card" id="sec-4">
+    <span class="chapter-tag">Minijuego 1 • Laberinto Peanuts</span>
+    <h2>Ayuda a Snoopy a llegar a su casa 🏠</h2>
+    <p class="subtitle">Guía a Snoopy (🐶) hasta su caseta roja (🏠) para desbloquear tu mensaje secreto.</p>
+    <div class="maze-grid" id="mazeGrid"></div>
+    <div class="dpad">
+      <div></div>
+      <button onclick="moveSnoopy(0,-1)">⬆️</button>
+      <div></div>
+      <button onclick="moveSnoopy(-1,0)">⬅️</button>
+      <button onclick="moveSnoopy(0,1)">⬇️</button>
+      <button onclick="moveSnoopy(1,0)">➡️</button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: GALERÍA POLAROID -->
+  <section class="section-card" id="sec-5">
+    <span class="chapter-tag">Capítulo 4 • Nuestros Recuerdos</span>
+    <h2>6 Fotos, Un Millón de Sentimientos 📸</h2>
+    <p class="subtitle">Toca cada Polaroid para verla más de cerca.</p>
+    <div class="polaroid-grid">
+      <div class="polaroid"><img src="foto1.jpg" alt="Foto 1"><span>Te amo mi amor</span></div>
+      <div class="polaroid"><img src="foto2.jpg" alt="Foto 2"><span>Siempre voy a estar contigo</span></div>
+      <div class="polaroid"><img src="foto3.jpg" alt="Foto 3"><span>Eres el amor de mis sueños</span></div>
+      <div class="polaroid"><img src="foto4.jpg" alt="Foto 4"><span>Eres la razón de mi felicidad</span></div>
+      <div class="polaroid"><img src="foto5.jpg" alt="Foto 5"><span>Eres la mujer más hermosa que han visto mis ojos</span></div>
+      <div class="polaroid"><img src="foto6.jpg" alt="Foto 6"><span>Eres mi princesa hermosa</span></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: ¿POR QUÉ TE AMO? (TARJETAS GIRATORIAS) -->
+  <section class="section-card" id="sec-6">
+    <span class="chapter-tag">Capítulo 5 • Razones</span>
+    <h2>6 Cosas que Amo de Ti 💖</h2>
+    <p class="subtitle">Toca cada tarjeta de Snoopy y Pibble para girarla.</p>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">🐶 Razón #1<br><small>(Toca aquí)</small></div>
+          <div class="flip-back">Por darme seguridad con solo mirarme a los ojos.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">🐾 Razón #2<br><small>(Pibble dice...)</small></div>
+          <div class="flip-back">Por aguantar mis dramas, mis enojos y mis renegaderas de todos los días.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">🐥 Razón #3<br><small>(Toca aquí)</small></div>
+          <div class="flip-back">Por iluminar mi vida cuando todo estaba gris.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">❤️ Razón #4<br><small>(Toca aquí)</small></div>
+          <div class="flip-back">Por enseñarme que sí se puede amar y confiar de verdad.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">🏠 Razón #5<br><small>(Toca aquí)</small></div>
+          <div class="flip-back">Por estar ahí en las buenas y en las malas sin abandonarme nunca.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">👑 Razón #6<br><small>(Toca aquí)</small></div>
+          <div class="flip-back">Porque eres mi papita hermosa y la dueña de mi corazón.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7: MINIJUEGO 2 - MEMORIA -->
+  <section class="section-card" id="sec-7">
+    <span class="chapter-tag">Minijuego 2 • Memoria de Pareja</span>
+    <h2>Encuentra las Parejas 🃏</h2>
+    <p class="subtitle">Une todos los pares de Snoopy, Pibble y nuestro amor.</p>
+    <div class="mem-grid" id="memGrid"></div>
+    <p id="memStatus" style="text-align:center; font-weight:700; margin-top:10px; color:var(--rose-dark);"></p>
+  </section>
+
+  <!-- SECCIÓN 8: NUESTRA PLAYLIST -->
+  <section class="section-card" id="sec-8">
+    <span class="chapter-tag">Capítulo 7 • Nuestra Música</span>
+    <h2>Canciones que Saben a Nosotros 🎶</h2>
+    <p class="subtitle">Toca Play en cualquiera (la música de fondo se pausará sola mientras escuchas):</p>
+    
+    <div class="song-card">
+      <div class="song-left">
+        <div class="vinyl" id="vinyl-1"></div>
+        <div>
+          <strong>Tú y Yo</strong><br>
+          <small>La Misma Gente</small><br>
+          <span style="font-size:0.78rem; color:var(--rose-dark);">"Porque tú y yo somos uno mismo."</span>
+        </div>
+      </div>
+      <button class="btn-comic btn-lavender btn-sm" id="btn-song-1" onclick="togglePlaylistSong(1)">▶️ Play</button>
+    </div>
+
+    <div class="song-card">
+      <div class="song-left">
+        <div class="vinyl" id="vinyl-2"></div>
+        <div>
+          <strong>Lotus 72D</strong><br>
+          <small>Zé Roberto</small><br>
+          <span style="font-size:0.78rem; color:var(--rose-dark);">"Nuestro ritmo especial."</span>
+        </div>
+      </div>
+      <button class="btn-comic btn-lavender btn-sm" id="btn-song-2" onclick="togglePlaylistSong(2)">▶️ Play</button>
+    </div>
+
+    <div class="song-card">
+      <div class="song-left">
+        <div class="vinyl" id="vinyl-3"></div>
+        <div>
+          <strong>Gitana</strong><br>
+          <small>Willie Colón</small><br>
+          <span style="font-size:0.78rem; color:var(--rose-dark);">"Un clásico para la mujer que amo."</span>
+        </div>
+      </div>
+      <button class="btn-comic btn-lavender btn-sm" id="btn-song-3" onclick="togglePlaylistSong(3)">▶️ Play</button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 9: MAPA CALLAO - SEVILLA CON FOTOS -->
+  <section class="section-card" id="sec-9">
+    <span class="chapter-tag">Capítulo 8 • Sin Fronteras</span>
+    <h2>Ni el Océano Nos Separa ✈️</h2>
+    <p class="subtitle">Woodstock viaja de ida y vuelta llevando mi corazón hasta donde estés.</p>
+    <div class="flight-box">
+      <div class="distance-badge">❤️ 9,520 km unidos por un mismo corazón ❤️</div>
+      <div class="route-line">
+        <div class="city-pin">
+          <img src="callao.jpg" alt="Carlos Callao" class="city-photo">
+          <span>🇵🇪 Callao</span>
+          <small style="color:var(--rose-dark);">Carlos</small>
+        </div>
+        <div class="flying-plane">🛩️</div>
+        <div class="city-pin">
+          <img src="sevilla.jpg" alt="Riss Sevilla" class="city-photo">
+          <span>🇪🇸 Sevilla</span>
+          <small style="color:var(--rose-dark);">Riss</small>
+        </div>
+      </div>
+      <p style="font-size:0.92rem; font-weight:600; color:var(--ink);">"Estés donde estés, siempre te estoy pensando mi amor."</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 10: MINIJUEGO 3 - QUIZ DE PAREJA -->
+  <section class="section-card" id="sec-10">
+    <span class="chapter-tag">Minijuego 3 • ¿Cuánto Me Conoces?</span>
+    <h2>El Quiz de Carlos 🧠❤️</h2>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- SECCIÓN 11: LA CARTA DE ANIVERSARIO -->
+  <section class="section-card" id="sec-11">
+    <span class="chapter-tag">Capítulo 10 • De Mi Corazón Para Ti</span>
+    <h2>Carta de Nuestro 2° Aniversario 💌</h2>
+    <div class="letter-paper">
+      <p>Hola mi amor, hoy es nuestro aniversario de 2 años. Me siento como la primera vez que te pedí que seas mi novia, cuando ya me perteneciste, cuando pasamos nuestra primera Navidad —cuando te vi tu tetita jajajaja—, nuestro primer Año Nuevo y nuestro primer aniversario.</p>
+      <br>
+      <p>Es tan bonito recordar todo eso: los regalos que nos dábamos, los momentos buenos y malos que hemos pasado, pero aún seguimos juntos porque ni tú ni yo nos hemos podido soltar por un segundo jajajaja.</p>
+      <br>
+      <p>Siempre te estoy pensando mi amor y espero que pasemos un millón de aniversarios más, porque tú eres mi Ri y yo siempre te voy a amar hasta la eternidad, porque siempre vas a ser mi princesa que voy a cuidar y amar siempre.</p>
+      <br>
+      <p>Te amo mucho mi papita hermosa, gracias por estar siempre a mi lado en los momentos felices y tristes. Gracias por ser mi novia y enseñarme todo lo del amor, enseñarme que sí se puede amar a una persona verdaderamente, que se puede confiar en lo bueno y lo malo y que nunca me vas a abandonar.</p>
+      <br>
+      <p>Gracias por darme esa seguridad de que con solo ver tus ojos sé que vas a estar conmigo amándome y apoyándome. Gracias por aguantar mis dramas, mis enojos y mis renegaderas de todos los días. Gracias mi amor por hacer mi vida feliz cuando todo era gris, gracias por hacerme sonreír siempre.</p>
+      <br>
+      <p>Gracias por ser ese apoyo que siempre está ahí sin importar qué cosa, gracias por tenerme en tu corazón amándome, gracias por estar conmigo todos los días y por darme todo tu amor y todo ese tiempo vivido conmigo.</p>
+      <br>
+      <p><strong>Te amo mucho mi amorcito Riss, siempre vas a ser mía porque te amo y te adoro mi bb hermosa. ❤️</strong></p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 12: NUESTROS APODOS -->
+  <section class="section-card" id="sec-12">
+    <span class="chapter-tag">Capítulo 11 • Nuestras Palabras</span>
+    <h2>Tus Apodos Favoritos 🥰</h2>
+    <p class="subtitle">Toca cada etiqueta para recibir un mensaje rápido:</p>
+    <div class="pill-wrap">
+      <div class="nick-pill" onclick="showToast('¡Eres mi Ri hermosa! ❤️')">Mi Ri</div>
+      <div class="nick-pill" onclick="showToast('Mi papita hermosa, la más linda del mundo 🥔❤️')">Mi Papita Hermosa</div>
+      <div class="nick-pill" onclick="showToast('Mi princesa que siempre voy a cuidar 👑')">Mi Princesa</div>
+      <div class="nick-pill" onclick="showToast('Te adoro mi bb hermosa 💕')">Mi BB Hermosa</div>
+      <div class="nick-pill" onclick="showToast('Pibble y Snoopy dicen que eres perfecta 🐶')">Amorcito Riss</div>
+    </div>
+    <p id="toastMsg" style="text-align:center; margin-top:14px; font-weight:700; color:var(--rose-dark); min-height:24px;"></p>
+  </section>
+
+  <!-- SECCIÓN 13: MINIJUEGO 4 - PIBBLE ATRAPA CORAZONES -->
+  <section class="section-card" id="sec-13">
+    <span class="chapter-tag">Minijuego 4 • Pibble Enamorado</span>
+    <h2>Atrapa 15 Corazones con Pibble 🐾❤️</h2>
+    <p class="subtitle">¡Cuidado! Caen pocos corazones pero caen rápido. Muévete rápido para atraparlos.</p>
+    <canvas id="pibbleCanvas" width="320" height="280"></canvas>
+    <div style="display:flex; justify-content:center; gap:12px;">
+      <button class="btn-comic btn-lavender" onpointerdown="pibbleDir=-1" onpointerup="pibbleDir=0" onpointerleave="pibbleDir=0">⬅️ Izquierda</button>
+      <button class="btn-comic btn-pink" onclick="resetPibbleGame()">🔄 Reiniciar</button>
+      <button class="btn-comic btn-lavender" onpointerdown="pibbleDir=1" onpointerup="pibbleDir=0" onpointerleave="pibbleDir=0">Derecha ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 14: PROMESAS PARA EL AÑO 3 -->
+  <section class="section-card" id="sec-14">
+    <span class="chapter-tag">Capítulo 13 • Futuro Juntos</span>
+    <h2>Promesas Para Nuestro Año 3 🌟</h2>
+    <div class="check-item">✅ Seguir juntos sin soltarnos ni un segundo.</div>
+    <div class="check-item">✅ Cumplir cada meta y sueño que nos propongamos.</div>
+    <div class="check-item">✅ Más viajes, más comidas ricas y más risas juntos.</div>
+    <div class="check-item">✅ Cuidarte, respetarte y amarte cada día más fuerte.</div>
+  </section>
+
+  <!-- SECCIÓN 15: BOTIQUÍN EMOCIONAL -->
+  <section class="section-card" id="sec-15">
+    <span class="chapter-tag">Capítulo 14 • Sobres Especiales</span>
+    <h2>Abre Cuando... ✉️</h2>
+    <p class="subtitle">Guarda esta página y abre estos sobres cuando lo necesites:</p>
+    <div class="envelope-grid">
+      <div class="envelope-btn" onclick="toggleEnv(this)">
+        💌 Abre cuando me extrañes
+        <div class="envelope-msg">Cierra los ojos un segundo: yo también te estoy pensando ahora mismo. Falta menos para volver a abrazarnos.</div>
+      </div>
+      <div class="envelope-btn" onclick="toggleEnv(this)">
+        🥺 Abre cuando estés triste
+        <div class="envelope-msg">Recuerda que tienes a tu equipo completo: Carlos, Snoopy y Pibble. Nunca estás sola, aquí estoy para apoyarte en todo.</div>
+      </div>
+      <div class="envelope-btn" onclick="toggleEnv(this)">
+        😤 Abre cuando estés molesta conmigo
+        <div class="envelope-msg">Perdón por mis renegaderas mi amor 😅. Respira hondo, acuérdate que te amo más que a nada y dame un abrazo.</div>
+      </div>
+      <div class="envelope-btn" onclick="toggleEnv(this)">
+        😊 Abre cuando quieras sonreír
+        <div class="envelope-msg">Acuérdate de nuestra primera Navidad juntos jajaja... ¡Te amo mi papita hermosa!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 16: MINIJUEGO 5 - ROMPECABEZAS DESLIZANTE -->
+  <section class="section-card" id="sec-16">
+    <span class="chapter-tag">Minijuego 5 • Rompecabezas 3x3</span>
+    <h2>Arma Nuestra Foto 🧩</h2>
+    <p class="subtitle">Toca las piezas junto al cuadro vacío para ordenar la imagen.</p>
+    <div class="puzzle-grid" id="puzzleGrid"></div>
+    <div style="text-align:center;">
+      <button class="btn-comic btn-white" onclick="shufflePuzzle()">🔀 Mezclar piezas</button>
+      <p id="puzzleMsg" style="font-weight:700; color:var(--mint); margin-top:8px;"></p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 17: CUPONES CANJEABLES -->
+  <section class="section-card" id="sec-17">
+    <span class="chapter-tag">Capítulo 16 • Regalos Extra</span>
+    <h2>Tus Vales Oficiales de Aniversario 🎟️</h2>
+    <p class="subtitle">Toca "Canjear" y mándame captura cuando quieras usar uno:</p>
+    <div class="coupon">
+      <div><strong>🔥 Vale por una noche de pasión juguetona como loquitos</strong><br><small>Para pasarla increíble juntos sin límites.</small></div>
+      <button class="btn-comic btn-lavender" onclick="redeemCoupon(this)">Canjear</button>
+    </div>
+    <div class="coupon">
+      <div><strong>🤗 Vale por mimos ilimitados</strong><br><small>Cero renegaderas y 100% consentida todo el día.</small></div>
+      <button class="btn-comic btn-lavender" onclick="redeemCoupon(this)">Canjear</button>
+    </div>
+    <div class="coupon">
+      <div><strong>🎬 Vale por maratón de pelis/series</strong><br><small>Para disfrutar juntos abrazaditos todo el día.</small></div>
+      <button class="btn-comic btn-lavender" onclick="redeemCoupon(this)">Canjear</button>
+    </div>
+    <div class="coupon">
+      <div><strong>👑 1 día para la Ri 100%</strong><br><small>Un dia entero de carlos para la ri.</small></div>
+      <button class="btn-comic btn-lavender" onclick="redeemCoupon(this)">Canjear</button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 18: VIÑETA DOMINICAL -->
+  <section class="section-card" id="sec-18">
+    <span class="chapter-tag">Capítulo 17 • Edición Especial</span>
+    <h2>Lo Que Más Admiro de Ti 📰</h2>
+    <div style="border:3px solid var(--ink); padding:14px; background:var(--soft-pink); border-radius:14px;">
+      <p style="margin-bottom:10px;">🌟 <strong>Tu lealtad:</strong> Estás firme conmigo sin importar la distancia ni los días difíciles.</p>
+      <p style="margin-bottom:10px;">💖 <strong>Tu corazón noble:</strong> Me enseñaste lo que es amar de verdad y confiar plenamente.</p>
+      <p>👑 <strong>Tu belleza única:</strong> Por dentro y por fuera eres la mujer más hermosa que han visto mis ojos.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 19: COFRE FINAL CON CLAVE -->
+  <section class="section-card" id="sec-19">
+    <span class="chapter-tag">Capítulo 18 • El Tesoro</span>
+    <h2>Cofre Secreto de Aniversario 🔐</h2>
+    <p class="subtitle">Ingresa la clave de 4 dígitos (Pista: Día y mes de nuestro aniversario, ej. DDMM):</p>
+    <div style="display:flex; gap:8px; justify-content:center; margin:14px 0;">
+      <input type="tel" id="chestCode" maxlength="4" placeholder="****" style="width:130px; text-align:center; font-size:1.4rem; font-weight:700; padding:8px; border:3px solid var(--ink); border-radius:14px;">
+      <button class="btn-comic" onclick="unlockChest()">Abrir 🔓</button>
+    </div>
+    <div id="chestReward" style="display:none; background:var(--soft-pink); border:2px solid var(--rose-primary); border-radius:14px; padding:14px; text-align:center; margin-top:10px;">
+      <h3>¡Cofre Desbloqueado! 💎❤️</h3>
+      <p style="margin-top:6px;">Mi mayor tesoro en estos 2 años eres tú, Hangie Rissel. Gracias por hacerme el hombre más feliz del mundo.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 20: CIERRE Y FIRMA -->
+  <section class="section-card" id="sec-20">
+    <div style="text-align:center;">
+      <span class="chapter-tag">Capítulo Final • Por Siempre</span>
+      <h2>¡Por Un Millón de Aniversarios Más! 🥂❤️</h2>
+      <div class="hero-media">
+        <img src="snoopy-final.gif" alt="Snoopy Final" class="gif-box">
+        <img src="pibble.png" alt="Pibble Final" class="pibble-sticker">
+      </div>
+      <p style="font-size:1rem; font-weight:600; margin-bottom:12px;">
+        "Siempre voy a ser tuyo y tú siempre vas a ser mi princesa hermosa."
+      </p>
+      <div style="background:linear-gradient(135deg, #FFCCD5, #E0AAFF); border:2px solid var(--ink); border-radius:16px; padding:14px; font-weight:700;">
+        Con todo mi amor,<br>
+        Tu novio Carlos Eduardo ❤️<br>
+        <small>16 de Diciembre • 2 Años Juntos</small>
+      </div>
+      <button class="btn-comic btn-white" onclick="goToSection(1)" style="margin-top:14px;">
+        🔁 Volver al inicio
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Barra inferior de navegación -->
+<nav class="bottom-nav hidden" id="bottomNav">
+  <button class="btn-comic btn-white" id="prevBtn" onclick="changeSection(-1)">⬅️ Anterior</button>
+  <span class="page-counter" id="pageCounter">1 / 20</span>
+  <button class="btn-comic" id="nextBtn" onclick="changeSection(1)">Siguiente ➡️</button>
+</nav>
+
+<!-- Modal para premios de juegos -->
+<div class="modal-overlay" id="secretModal">
+  <div class="modal-box">
+    <div style="font-size:2.5rem; margin-bottom:6px;">🐶🏠❤️</div>
+    <h3 id="modalTitle" style="margin-bottom:8px;">¡Lo lograste!</h3>
+    <p id="modalText" style="font-weight:600; color:var(--rose-dark); margin-bottom:16px;"></p>
+    <button class="btn-comic btn-lavender" onclick="closeModal()">Continuar ✨</button>
+  </div>
+</div>
+
+<script>
+  /* --- NAVEGACIÓN Y GESTIÓN DE MÚSICA --- */
+  let currentSec = 1;
+  const totalSecs = 20;
+  const music = document.getElementById('bgMusic');
+  let bgMusicWanted = false;
+  let activeSongIndex = null;
+
+  function startExperience() {
+    bgMusicWanted = true;
+    music.play().then(() => {
+      document.getElementById('musicToggle').textContent = '🔊';
+    }).catch(() => {
+      document.getElementById('musicToggle').textContent = '🔇';
+    });
+    document.getElementById('topBar').style.display = 'flex';
+    document.getElementById('bottomNav').classList.remove('hidden');
+    goToSection(2);
+  }
+
+  function toggleMusic() {
+    if (music.paused) {
+      stopAllPlaylistSongs(false);
+      bgMusicWanted = true;
+      music.play();
+      document.getElementById('musicToggle').textContent = '🔊';
+    } else {
+      bgMusicWanted = false;
+      music.pause();
+      document.getElementById('musicToggle').textContent = '🔇';
+    }
+  }
+
+  function stopAllPlaylistSongs(resumeBg) {
+    [1, 2, 3].forEach(i => {
+      const audioEl = document.getElementById('song' + i);
+      const btnEl = document.getElementById('btn-song-' + i);
+      const vinylEl = document.getElementById('vinyl-' + i);
+      audioEl.pause();
+      btnEl.textContent = '▶️ Play';
+      btnEl.classList.remove('btn-mint');
+      btnEl.classList.add('btn-lavender');
+      vinylEl.classList.remove('spinning');
+    });
+    activeSongIndex = null;
+    if (resumeBg && bgMusicWanted) {
+      music.play().catch(() => {});
+      document.getElementById('musicToggle').textContent = '🔊';
+    }
+  }
+
+  function togglePlaylistSong(idx) {
+    const targetAudio = document.getElementById('song' + idx);
+    const targetBtn = document.getElementById('btn-song-' + idx);
+    const targetVinyl = document.getElementById('vinyl-' + idx);
+
+    if (activeSongIndex === idx && !targetAudio.paused) {
+      targetAudio.pause();
+      targetBtn.textContent = '▶️ Play';
+      targetBtn.classList.remove('btn-mint');
+      targetBtn.classList.add('btn-lavender');
+      targetVinyl.classList.remove('spinning');
+      activeSongIndex = null;
+      if (bgMusicWanted) {
+        music.play().catch(() => {});
+        document.getElementById('musicToggle').textContent = '🔊';
+      }
+      return;
+    }
+
+    stopAllPlaylistSongs(false);
+    if (!music.paused) {
+      music.pause();
+      document.getElementById('musicToggle').textContent = '⏸️';
+    }
+
+    targetAudio.play().then(() => {
+      activeSongIndex = idx;
+      targetBtn.textContent = '⏸️ Pausar';
+      targetBtn.classList.remove('btn-lavender');
+      targetBtn.classList.add('btn-mint');
+      targetVinyl.classList.add('spinning');
+    }).catch(() => {
+      openModal('Archivo no encontrado 🎵', `Asegúrate de haber subido el archivo "cancion${idx}.mp3" en la misma carpeta.`);
+      if (bgMusicWanted) music.play().catch(() => {});
+    });
+  }
+
+  [1, 2, 3].forEach(idx => {
+    document.getElementById('song' + idx).addEventListener('ended', () => {
+      stopAllPlaylistSongs(true);
+    });
+  });
+
+  function goToSection(n) {
+    document.querySelectorAll('.section-card').forEach(s => s.classList.remove('active'));
+    currentSec = Math.max(1, Math.min(totalSecs, n));
+    document.getElementById('sec-' + currentSec).classList.add('active');
+    document.getElementById('pageCounter').textContent = `${currentSec} / ${totalSecs}`;
+    document.getElementById('progressFill').style.width = `${(currentSec / totalSecs) * 100}%`;
+    document.getElementById('prevBtn').style.visibility = currentSec === 1 ? 'hidden' : 'visible';
+    document.getElementById('nextBtn').style.visibility = currentSec === totalSecs ? 'hidden' : 'visible';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (currentSec === 13 && !pibbleRunning) startPibbleGame();
+  }
+
+  function changeSection(delta) {
+    goToSection(currentSec + delta);
+  }
+
+  /* --- CORAZONES FLOTANTES --- */
+  const heartsBox = document.getElementById('bgHearts');
+  const heartIcons = ['❤️', '💖', '🐾', '💜', '💕'];
+  for (let i = 0; i < 16; i++) {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = heartIcons[i % heartIcons.length];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (6 + Math.random() * 7) + 's';
+    h.style.animationDelay = (Math.random() * 5) + 's';
+    heartsBox.appendChild(h);
+  }
+
+  /* --- CONTADOR DESDE 16 DIC 2024 --- */
+  const startDate = new Date('2024-12-16T00:00:00');
+  setInterval(() => {
+    const now = new Date();
+    const diff = Math.max(0, now - startDate);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / 1000 / 60) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cDays').textContent = days;
+    document.getElementById('cHours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cMins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cSecs').textContent = String(secs).padStart(2, '0');
+  }, 1000);
+
+  /* --- MODAL --- */
+  function openModal(title, text) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalText').textContent = text;
+    document.getElementById('secretModal').classList.add('show');
+  }
+  function closeModal() {
+    document.getElementById('secretModal').classList.remove('show');
+  }
+
+  /* --- MINIJUEGO 1: LABERINTO DE SNOOPY --- */
+  const mazeMap = [
+    [0,0,1,0,0,0,0],
+    [1,0,1,0,1,1,0],
+    [0,0,0,0,1,0,0],
+    [0,1,1,1,1,0,1],
+    [0,0,0,0,0,0,1],
+    [1,1,0,1,1,0,0],
+    [0,0,0,1,0,0,2]
+  ];
+  let snoopyPos = { x: 0, y: 0 };
+
+  function renderMaze() {
+    const grid = document.getElementById('mazeGrid');
+    grid.innerHTML = '';
+    for (let y = 0; y < 7; y++) {
+      for (let x = 0; x < 7; x++) {
+        const cell = document.createElement('div');
+        cell.className = 'maze-cell' + (mazeMap[y][x] === 1 ? ' maze-wall' : '');
+        if (snoopyPos.x === x && snoopyPos.y === y) cell.textContent = '🐶';
+        else if (mazeMap[y][x] === 2) cell.textContent = '🏠';
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  function moveSnoopy(dx, dy) {
+    const nx = snoopyPos.x + dx;
+    const ny = snoopyPos.y + dy;
+    if (nx >= 0 && nx < 7 && ny >= 0 && ny < 7 && mazeMap[ny][nx] !== 1) {
+      snoopyPos = { x: nx, y: ny };
+      renderMaze();
+      if (mazeMap[ny][nx] === 2) {
+        openModal(
+          '¡Mensaje Secreto Desbloqueado!',
+          'SNOOPY ENCONTRÓ EL CAMINO A SU CASA COMO TÚ ENCONTRASTE EL CAMINO A MI CORAZÓN ❤️'
+        );
+      }
+    }
+  }
+  renderMaze();
+
+  /* --- MINIJUEGO 2: MEMORIA --- */
+  const memIcons = ['🐶','🐾','❤️','🐥','🏠','👑','🐶','🐾','❤️','🐥','🏠','👑'];
+  let shuffledMem = memIcons.sort(() => Math.random() - 0.5);
+  let flippedCards = [];
+  let matchedCount = 0;
+
+  function initMemory() {
+    const grid = document.getElementById('memGrid');
+    grid.innerHTML = '';
+    shuffledMem.forEach((icon) => {
+      const card = document.createElement('div');
+      card.className = 'mem-card';
+      card.textContent = '?';
+      card.dataset.icon = icon;
+      card.onclick = () => flipMemCard(card);
+      grid.appendChild(card);
+    });
+  }
+
+  function flipMemCard(card) {
+    if (flippedCards.length >= 2 || card.classList.contains('open') || card.classList.contains('matched')) return;
+    card.classList.add('open');
+    card.textContent = card.dataset.icon;
+    flippedCards.push(card);
+
+    if (flippedCards.length === 2) {
+      const [c1, c2] = flippedCards;
+      if (c1.dataset.icon === c2.dataset.icon) {
+        c1.classList.add('matched');
+        c2.classList.add('matched');
+        flippedCards = [];
+        matchedCount += 2;
+        if (matchedCount === memIcons.length) {
+          document.getElementById('memStatus').textContent = '¡Ganaste mi amor! Hacemos la pareja perfecta ❤️';
+        }
+      } else {
+        setTimeout(() => {
+          c1.classList.remove('open'); c1.textContent = '?';
+          c2.classList.remove('open'); c2.textContent = '?';
+          flippedCards = [];
+        }, 650);
+      }
+    }
+  }
+  initMemory();
+
+  /* --- MINIJUEGO 3: QUIZ DE PAREJA --- */
+  const quizData = [
+    { q: '1. ¿Cuál es mi comida favorita?', opts: ['Ceviche', 'Pollo a la brasa', 'Ají de gallina'], ans: 0 },
+    { q: '2. ¿Cuál es mi color favorito?', opts: ['Negro', 'Cian', 'Rojo'], ans: 1 },
+    { q: '3. ¿Cuál es mi juego favorito?', opts: ['Fortnite', 'Minecraft', 'F1'], ans: 1 },
+    { q: '4. ¿Cuál es mi animal favorito?', opts: ['Gatos', 'Perros', 'Aves'], ans: 0 },
+    { q: '5. ¿Cuál es mi superhéroe favorito?', opts: ['Spider-Man', 'Ben 10', 'Max Steel'], ans: 1 }
+  ];
+  let quizIndex = 0;
+  let quizScore = 0;
+
+  function renderQuiz() {
+    const box = document.getElementById('quizContainer');
+    if (quizIndex >= quizData.length) {
+      box.innerHTML = `<div style="text-align:center; padding:14px; background:var(--soft-pink); border:2px solid var(--ink); border-radius:14px;">
+        <h3>¡Terminaste el Quiz! 🎉</h3>
+        <p style="margin:8px 0;">Acertaste <strong>${quizScore} de ${quizData.length}</strong> preguntas.</p>
+        <p style="color:var(--rose-dark); font-weight:700;">¡Me conoces súper bien mi Ri hermosa! ❤️</p>
+        <button class="btn-comic btn-lavender" style="margin-top:10px;" onclick="quizIndex=0;quizScore=0;renderQuiz()">Volver a jugar</button>
+      </div>`;
+      return;
+    }
+    const item = quizData[quizIndex];
+    box.innerHTML = `<p style="font-weight:700; margin-bottom:10px;">${item.q}</p>` +
+      item.opts.map((opt, i) => `<button class="quiz-opt" onclick="checkQuiz(${i}, this)">${opt}</button>`).join('');
+  }
+
+  function checkQuiz(selected, btn) {
+    const correct = quizData[quizIndex].ans;
+    document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+    if (selected === correct) {
+      btn.classList.add('correct');
+      quizScore++;
+    } else {
+      btn.classList.add('wrong');
+      document.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+    }
+    setTimeout(() => { quizIndex++; renderQuiz(); }, 850);
+  }
+  renderQuiz();
+
+  /* --- APODOS, SOBRES Y CUPONES --- */
+  function showToast(msg) {
+    document.getElementById('toastMsg').textContent = msg;
+  }
+  function toggleEnv(el) {
+    const msg = el.querySelector('.envelope-msg');
+    msg.style.display = msg.style.display === 'block' ? 'none' : 'block';
+  }
+  function redeemCoupon(btn) {
+    const card = btn.closest('.coupon');
+    card.classList.add('used');
+    btn.textContent = 'Canjeado ✅';
+    btn.disabled = true;
+  }
+
+  /* --- MINIJUEGO 4: PIBBLE ATRAPA CORAZONES --- */
+  const canvas = document.getElementById('pibbleCanvas');
+  const ctx = canvas.getContext('2d');
+  const pibbleImg = new Image();
+  pibbleImg.src = 'pibble.png';
+
+  let pibbleX = 135;
+  let pibbleDir = 0;
+  let hearts = [];
+  let pibbleScore = 0;
+  let pibbleRunning = false;
+  let pibbleWon = false;
+
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const touchX = e.touches[0].clientX - rect.left;
+    pibbleX = Math.max(0, Math.min(canvas.width - 54, touchX - 27));
+  }, { passive: false });
+
+  function resetPibbleGame() {
+    pibbleScore = 0;
+    hearts = [];
+    pibbleWon = false;
+    if (!pibbleRunning) startPibbleGame();
+  }
+
+  function startPibbleGame() {
+    pibbleRunning = true;
+    function loop() {
+      if (currentSec !== 13) { pibbleRunning = false; return; }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      pibbleX += pibbleDir * 7;
+      pibbleX = Math.max(0, Math.min(canvas.width - 54, pibbleX));
+
+      if (hearts.length < 3 && Math.random() < 0.018) {
+        hearts.push({
+          x: 12 + Math.random() * (canvas.width - 38),
+          y: -20,
+          speed: 5.5 + Math.random() * 2.5
+        });
+      }
+
+      ctx.font = '24px Fredoka';
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const h = hearts[i];
+        h.y += h.speed;
+        ctx.fillText('❤️', h.x, h.y);
+
+        if (h.y > 210 && h.y < 268 && h.x > pibbleX - 16 && h.x < pibbleX + 52) {
+          hearts.splice(i, 1);
+          pibbleScore++;
+          if (pibbleScore >= 15 && !pibbleWon) {
+            pibbleWon = true;
+            openModal('¡Pibble atrapó todo tu amor! 🐾❤️', '¡15 corazones atrapados! Así de lleno tienes mi corazón todos los días, mi Riss.');
+          }
+        } else if (h.y > canvas.height) {
+          hearts.splice(i, 1);
+        }
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(pibbleX + 27, 242, 27, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      if (pibbleImg.complete && pibbleImg.naturalWidth > 0) {
+        ctx.drawImage(pibbleImg, pibbleX, 215, 54, 54);
+      } else {
+        ctx.fillStyle = '#FF8FA3';
+        ctx.fillRect(pibbleX, 215, 54, 54);
+        ctx.font = '34px Fredoka';
+        ctx.fillText('🐶', pibbleX + 9, 253);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = '#2B192E';
+      ctx.font = 'bold 16px Fredoka';
+      ctx.fillText(`Corazones: ${pibbleScore} / 15`, 12, 24);
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* --- MINIJUEGO 5: ROMPECABEZAS 3x3 --- */
+  let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+  function renderPuzzle() {
+    const grid = document.getElementById('puzzleGrid');
+    grid.innerHTML = '';
+    tiles.forEach((val, idx) => {
+      const div = document.createElement('div');
+      if (val === 8) {
+        div.className = 'puzzle-tile puzzle-empty';
+      } else {
+        div.className = 'puzzle-tile';
+        const col = val % 3;
+        const row = Math.floor(val / 3);
+        div.style.backgroundPosition = `-${col * 87}px -${row * 87}px`;
+        div.textContent = val + 1;
+        div.onclick = () => moveTile(idx);
+      }
+      grid.appendChild(div);
+    });
+  }
+
+  function moveTile(idx) {
+    const emptyIdx = tiles.indexOf(8);
+    const validMoves = [emptyIdx - 1, emptyIdx + 1, emptyIdx - 3, emptyIdx + 3];
+    if ((emptyIdx % 3 === 0 && idx === emptyIdx - 1) || (emptyIdx % 3 === 2 && idx === emptyIdx + 1)) return;
+    if (validMoves.includes(idx)) {
+      [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
+      renderPuzzle();
+      if (tiles.every((v, i) => v === i)) {
+        document.getElementById('puzzleMsg').textContent = '¡Rompecabezas armado! Encajamos perfecto mi amor ❤️';
+      }
+    }
+  }
+
+  function shufflePuzzle() {
+    document.getElementById('puzzleMsg').textContent = '';
+    for (let i = 0; i < 40; i++) {
+      const emptyIdx = tiles.indexOf(8);
+      const neighbors = [];
+      if (emptyIdx % 3 > 0) neighbors.push(emptyIdx - 1);
+      if (emptyIdx % 3 < 2) neighbors.push(emptyIdx + 1);
+      if (emptyIdx >= 3) neighbors.push(emptyIdx - 3);
+      if (emptyIdx < 6) neighbors.push(emptyIdx + 3);
+      const rand = neighbors[Math.floor(Math.random() * neighbors.length)];
+      [tiles[emptyIdx], tiles[rand]] = [tiles[rand], tiles[emptyIdx]];
+    }
+    renderPuzzle();
+  }
+  shufflePuzzle();
+
+  /* --- COFRE FINAL --- */
+  function unlockChest() {
+    const val = document.getElementById('chestCode').value.trim();
+    if (val === '1612') {
+      document.getElementById('chestReward').style.display = 'block';
+    } else {
+      openModal('Clave incorrecta 🔒', 'Pista: El día y mes en que te pedí que seas mi novia (1612).');
+    }
+  }
+</script>
+</body>
+</html>
